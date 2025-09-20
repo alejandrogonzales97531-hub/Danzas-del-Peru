@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danzas Exóticas de la Selva Peruana</title>
+  <link rel="stylesheet" href="Selva.css">
+
+  </head>
+
+<body>
+  <div class="animal-silhouette monkey"></div>
+  <div class="animal-silhouette toucan"></div>
+
+  <header>
+    <h1>Danzas Típicas de la Selva Peruana</h1>
+    <div class="tribal-border"></div>
+    <p>La selva peruana, por su ubicación geográfica en la región amazónica y su diversidad cultural ancestral, posee una
+      rica tradición de danzas que reflejan la influencia de los pueblos originarios amazónicos y su profunda conexión con
+      la naturaleza. Estas danzas son una expresión viva de la relación espiritual con la selva, los ríos, los animales y
+      los ciclos de la vida. A menudo se realizan en el contexto de rituales, celebraciones comunitarias y festividades
+      tradicionales, e incorporan elementos simbólicos relacionados con los espíritus de la naturaleza, las plantas
+      medicinales y las costumbres ancestrales transmitidas de generación en generación.</p>
+    <div class="tribal-border"></div>
+  </header>
+
+  <div class="container">
+    <div class="slideshow-wrapper">
+      <div class="leaf leaf-1"></div>
+      <div class="leaf leaf-2"></div>
+      <div class="slideshow-container">
+        <div class="slideshow">
+          <img id="imagen" src="" alt="Danza de la Selva Peruana">
+        </div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-card">
+        <h2>Características de las Danzas</h2>
+        <p>Las danzas de la selva peruana se caracterizan por movimientos que imitan animales de la región, con trajes coloridos elaborados con materiales naturales como plumas, semillas y cortezas de árboles. La música se produce con instrumentos tradicionales como tambores, flautas y maracas.</p>
+      </div>
+      
+      <div class="info-card">
+        <h2>Significado Cultural</h2>
+        <p>Estas expresiones dancísticas representan la cosmovisión de los pueblos amazónicos, sus mitos, leyendas y su relación sagrada con la naturaleza. Cada danza cuenta una historia y transmite conocimientos ancestrales sobre el entorno y la comunidad.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Las danzas de la selva peruana son un reflejo de la riqueza cultural y espiritual de la Amazonía Peruana.</p>
+  </footer>
+
+  <script>
+    // Lista de imágenes
+    const imagenes = [
+      "Selva/Selva01.jpg",
+      "Selva/Selva02.jpg",
+      "Selva/Selva03.jpg",
+      "Selva/Selva04.jpg",
+      "Selva/Selva05.jpg",
+      "Selva/Selva06.jpg",
+      "Selva/Selva07.jpg",
+      "Selva/Selva08.jpg",
+      "Selva/Selva09.jpg",
+      "Selva/Selva10.jpg",
+    ];
+
+    let indice = 0;
+    const img = document.getElementById("imagen");
+
+    function mostrarSiguienteFoto() {
+      // Cambiar la imagen con opacidad
+      img.style.opacity = 0;
+
+      setTimeout(() => {
+        // Crear imagen temporal para precarga
+        const tempImg = new Image();
+        tempImg.src = imagenes[indice];
+        tempImg.onload = function() {
+          img.src = imagenes[indice];
+          img.style.opacity = 1;
+        };
+        
+        tempImg.onerror = function() {
+          // Si hay error de carga, usar imagen de respaldo con patrón tribal
+          img.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'><defs><pattern id='tribal' patternUnits='userSpaceOnUse' width='100' height='100'><path d='M0,0 L100,0 L100,100 L0,100 Z' fill='%231b5e3f'/><path d='M20,20 C40,0 60,0 80,20 C100,40 100,60 80,80 C60,100 40,100 20,80 C0,60 0,40 20,20 Z' fill='%238b4513'/><path d='M30,30 C50,10 70,10 90,30' stroke='%23ffd700' stroke-width='2' fill='none'/><path d='M30,70 C50,90 70,90 90,70' stroke='%23ff8c00' stroke-width='2' fill='none'/></pattern></defs><rect width='800' height='500' fill='url(%23tribal)'/><text x='400' y='250' font-family='Arial' font-size='24' fill='white' text-anchor='middle'>Imagen no disponible</text></svg>";
+          img.style.opacity = 1;
+        };
+
+        indice = (indice + 1) % imagenes.length; // volver al inicio al final
+      }, 500);
+    }
+
+    // Mostrar la primera imagen al cargar
+    window.addEventListener('load', function() {
+      mostrarSiguienteFoto();
+      
+      // Cambiar imagen cada 3 segundos
+      setInterval(mostrarSiguienteFoto, 3000);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Costa</title>
+
+
+
+  <link rel="stylesheet" href="Costa.css">
+
+  
+
+
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Danzas Típicas de la Costa Peruana</h1> 
+
+    <p>La Costa del Perú, por su ubicación geográfica y su historia, tiene una rica tradición de danzas que reflejan la mezcla de culturas indígenas, españolas y africanas. Estas danzas suelen ser festivas, alegres y muchas veces relacionadas con la pesca, la agricultura, y las celebraciones religiosas o folclóricas.</p>
+    <br>
+    
+
+
+
+
+
+ <div class="slideshow">
+
+  <img id="imagen" src="" alt="Foto actual">
+
+ </div>
+
+
+
+ <script>
+
+  // Lista de imágenes
+
+  const imagenes = [
+
+    "Costa/Costa01.jpg",
+
+    "Costa/Costa02.jpg",
+
+    "Costa/Costa03.jpg",
+
+    "Costa/Costa04.jpg",
+
+    "Costa/Costa05.jpg",
+
+    "Costa/Costa06.jpg",
+
+    "Costa/Costa07.jpg",
+
+    "Costa/Costa08.jpg",
+
+    "Costa/Costa09.jpg",
+
+    "Costa/Costa10.jpg",
+
+
+
+  ];
+
+
+
+  let indice = 0;
+
+  const img = document.getElementById("imagen");
+
+
+
+  function mostrarSiguienteFoto() {
+
+   // Cambiar la imagen con opacidad
+
+   img.style.opacity = 0;
+
+
+
+   setTimeout(() => {
+
+    img.src = imagenes[indice];
+
+    img.style.opacity = 1;
+
+
+
+    indice = (indice + 1) % imagenes.length; // volver al inicio al final
+
+   }, 500);
+
+  }
+
+
+
+  // Mostrar la primera imagen al cargar
+
+  mostrarSiguienteFoto();
+
+
+
+  // Cambiar imagen cada 3 segundos
+
+  setInterval(mostrarSiguienteFoto, 3000);
+
+ </script>
+
+
+
+
+
+
+
+
+
+ <div>
+
+
+
+ </div>
+
+
+
+  <br>
+
+ <footer>
+
+   <p>
+
+    Las danzas costeras son un reflejo de la diversidad cultural del perú.
+
+   </p>
+
+ </footer>
+
+
+
+
+
+
+
+</header>  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

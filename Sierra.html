@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sierra</title>
+
+
+
+  <link rel="stylesheet" href="Sierra.css">
+
+  
+
+
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Danzas Típicas de la Sierra Peruana</h1> 
+
+    <p>La sierra peruana, por su ubicación geográfica en la cordillera de los Andes y su historia milenaria, tiene una rica tradición de danzas que reflejan la influencia de las culturas incaicas, pre-incaicas y la posterior fusión con la cultura española. Estas danzas suelen ser una expresión profunda de la conexión con la naturaleza, la agricultura, las ceremonias religiosas y las festividades comunitarias. A menudo, incorporan elementos simbólicos relacionados con la tierra, los animales y las deidades andinas.</p>
+    <br>
+    
+
+
+
+
+
+ <div class="slideshow">
+
+  <img id="imagen" src="" alt="Foto actual">
+
+ </div>
+
+
+
+ <script>
+
+  // Lista de imágenes
+
+  const imagenes = [
+
+    "Sierra/Sierra01.jpg" ,
+
+    "Sierra/Sierra02.jpg",
+
+    "Sierra/Sierra03.jpg",
+
+    "Sierra/Sierra04.jpg",
+
+    "Sierra/Sierra05.jpg",
+
+    "Sierra/Sierra06.jpg",
+
+    "Sierra/Sierra07.jpg",
+
+    "Sierra/Sierra08.jpg",
+
+    "Sierra/Sierra09.jpg",
+
+    "Sierra/Sierra10.jpg",
+
+
+
+  ];
+
+
+
+  let indice = 0;
+
+  const img = document.getElementById("imagen");
+
+
+
+  function mostrarSiguienteFoto() {
+
+   // Cambiar la imagen con opacidad
+
+   img.style.opacity = 0;
+
+
+
+   setTimeout(() => {
+
+    img.src = imagenes[indice];
+
+    img.style.opacity = 1;
+
+
+
+    indice = (indice + 1) % imagenes.length; // volver al inicio al final
+
+   }, 500);
+
+  }
+
+
+
+  // Mostrar la primera imagen al cargar
+
+  mostrarSiguienteFoto();
+
+
+
+  // Cambiar imagen cada 3 segundos
+
+  setInterval(mostrarSiguienteFoto, 3000);
+
+ </script>
+
+
+
+
+
+
+
+
+
+ <div>
+
+
+
+ </div>
+
+
+
+  <br>
+
+ <footer>
+
+   <p>
+
+    Las danzas de la sierra peruana son un reflejo de la diversidad cultural del Perú.
+
+   </p>
+
+ </footer>
+
+
+
+
+
+
+
+</header>  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
